@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sepa Sus Derechos Ya — Estudio Jurídico | Lanús, Buenos Aires</title>
+  <meta name="description" content="Estudio Jurídico Sepa Sus Derechos Ya en Lanús, Buenos Aires. Accidentes, A.R.T., Laboral, Penal, Familia, Jubilaciones y más. Dres. Reyes y Tojka.">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Nunito', sans-serif;
+      font-size: 17px; line-height: 1.70;
+      background: var(--bg); color: var(--text);
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+
+    :root {
+      --bg:      #0c0c0c;
+      --surface: #161616;
+      --dark:    #080808;
+      --red:     #C0302A;
+      --red-lt:  #D94040;
+      --red-dim: rgba(192,48,42,0.12);
+      --rule:    rgba(192,48,42,0.22);
+      --text:    #ffffff;
+      --text-2:  rgba(255,255,255,0.60);
+    }
+
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 2rem; position:relative; z-index:1; }
+    section { padding: 100px 0; }
+
+    h1,h2,h3 { font-family:'Montserrat',sans-serif; letter-spacing:-.02em; }
+    h1 { font-size:60px; font-weight:900; line-height:1.06; }
+    h2 { font-size:44px; font-weight:800; line-height:1.12; }
+    h3 { font-size:18px; font-weight:700; }
+    .eyebrow {
+      font-family:'Montserrat',sans-serif; font-weight:700;
+      font-size:10px; letter-spacing:.22em; text-transform:uppercase;
+      color:var(--red); display:block; margin-bottom:.7rem;
+    }
+    .sec-head .eyebrow::after {
+      content:''; display:block; width:22px; height:1px;
+      background:var(--red); margin:.45rem auto 0; opacity:.55;
+    }
+    .red { color:var(--red); }
+    .text-2 { color:var(--text-2); }
+    .sec-head { text-align:center; margin-bottom:3.5rem; }
+    .sec-head h2 { margin-bottom:.7rem; }
+    .sec-head p { color:var(--text-2); max-width:580px; margin:0 auto; font-size:16px; }
+
+    /* ══════════ GRAIN ══════════ */
+    .grain { position:relative; background:var(--bg); overflow:hidden; }
+    .grain::before {
+      content:''; position:absolute; inset:0; pointer-events:none; z-index:0;
+      background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.020'/%3E%3C/svg%3E");
+    }
+    .grain > *:not(.red-deco) { position:relative; z-index:1; }
+    .dark-sec { background:var(--dark); position:relative; overflow:hidden; }
+
+    /* ══════════ RED DECO ELEMENTS ══════════ */
+    .red-deco { position:absolute; pointer-events:none; z-index:0; }
+    .rd-diag-left {
+      top:-120px; left:-80px; width:220px; height:160%;
+      background:var(--red); transform:rotate(14deg); opacity:.055;
+    }
+    .rd-diag-right {
+      bottom:-100px; right:-70px; width:180px; height:140%;
+      background:var(--red); transform:rotate(-10deg); opacity:.05;
+    }
+    .rd-glow-tr {
+      top:-60px; right:-60px; width:300px; height:300px;
+      border-radius:50%;
+      background:radial-gradient(circle, rgba(192,48,42,.14), transparent 68%);
+    }
+    .rd-glow-bl {
+      bottom:-60px; left:-60px; width:260px; height:260px;
+      border-radius:50%;
+      background:radial-gradient(circle, rgba(192,48,42,.11), transparent 65%);
+    }
+    .rd-stripe-top {
+      top:-80px; right:15%; width:140px; height:120%;
+      background:var(--red); transform:rotate(-8deg); opacity:.04;
+    }
+
+    /* ══════════ ANIMATIONS ══════════ */
+    .reveal       { opacity:0; transform:translateY(22px); transition:opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+    .reveal-left  { opacity:0; transform:translateX(-30px); transition:opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+    .reveal-right { opacity:0; transform:translateX(30px); transition:opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+    .reveal.in, .reveal-left.in, .reveal-right.in { opacity:1; transform:none; }
+
+    /* ══════════ BUTTONS ══════════ */
+    .btn {
+      display:inline-flex; align-items:center; gap:.5rem;
+      font-family:'Montserrat',sans-serif; font-weight:700;
+      font-size:11px; letter-spacing:.14em; text-transform:uppercase;
+      padding:13px 28px; border-radius:2px; cursor:pointer;
+      border:none; transition:background .2s, transform .15s, box-shadow .2s;
+    }
+    .btn:hover { transform:translateY(-2px); }
+    .btn-red { background:var(--red); color:#fff; }
+    .btn-red:hover { background:var(--red-lt); box-shadow:0 6px 20px rgba(192,48,42,.35); }
+    .btn-outline { border:1.5px solid var(--red); color:var(--red); background:transparent; }
+    .btn-outline:hover { background:var(--red-dim); }
+
+    /* ══════════ TEXT LOGO ══════════ */
+    .tl-studio {
+      display:block; font-family:'Montserrat',sans-serif; font-weight:700;
+      font-size:9px; letter-spacing:.26em; text-transform:uppercase;
+      color:rgba(255,255,255,.42);
+    }
+    .tl-name {
+      display:block; font-family:'Montserrat',sans-serif; font-weight:900;
+      text-transform:uppercase; letter-spacing:-.02em; line-height:.96;
+    }
+    .tl-name em { font-style:normal; color:var(--red); }
+
+    /* Splash variant */
+    .tl-splash { text-align:center; }
+    .tl-splash .tl-studio { font-size:9px; letter-spacing:.28em; margin-bottom:.55rem; }
+    .tl-splash .tl-name { font-size:36px; }
+
+    /* Navbar variant — single line */
+    .tl-nav {
+      font-family:'Montserrat',sans-serif; font-weight:900;
+      font-size:10.5px; letter-spacing:.05em; text-transform:uppercase;
+      color:#fff; white-space:nowrap; line-height:1;
+    }
+    .tl-nav em { font-style:normal; color:var(--red); }
+
+    /* Hero-left variant — grande, centrado */
+    .tl-hero { text-align:center; }
+    .tl-hero .tl-studio { font-size:10px; letter-spacing:.24em; margin-bottom:.7rem; }
+    .tl-hero .tl-name { font-size:44px; }
+
+    /* Footer variant */
+    .tl-footer { margin-bottom:1rem; }
+    .tl-footer .tl-studio { margin-bottom:.3rem; }
+    .tl-footer .tl-name { font-size:21px; }
+
+    /* Mobile nav variant */
+    .tl-mnav { text-align:center; }
+    .tl-mnav .tl-studio { margin-bottom:.3rem; }
+    .tl-mnav .tl-name { font-size:19px; }
+
+    /* ══════════ SPLASH ══════════ */
+    #splash {
+      position:fixed; inset:0; z-index:9999; background:var(--dark);
+      display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1.6rem;
+      transition:opacity .65s ease;
+    }
+    #splash.fade { opacity:0; pointer-events:none; }
+    .splash-bar { width:0; height:2px; background:var(--red); animation:splashBar .5s ease 1.0s forwards; }
+    @keyframes splashIn { from{opacity:0;transform:scale(.92)} to{opacity:1;transform:scale(1)} }
+    @keyframes splashBar { to{width:80px} }
+    .splash-wrap { animation:splashIn .7s cubic-bezier(.2,.7,.2,1) .3s both; }
+
+    /* ══════════ NAVBAR ══════════ */
+    header {
+      position:fixed; top:0; left:0; right:0; height:90px; z-index:1000;
+      background:transparent; transition:background .45s, backdrop-filter .45s;
+    }
+    header.sc { background:rgba(8,8,8,.96); backdrop-filter:blur(12px); border-bottom:1px solid var(--rule); }
+    .h-inner {
+      display:grid; grid-template-columns:1fr auto 1fr;
+      align-items:center; height:90px;
+      padding:0 2.5rem; max-width:1400px; margin:0 auto;
+    }
+    .h-logo { justify-self:start; opacity:0; pointer-events:none; transition:opacity .4s; }
+    header.sc .h-logo { opacity:1; pointer-events:auto; }
+    nav.desk { justify-self:center; display:flex; gap:2.2rem; }
+    nav.desk a {
+      font-family:'Montserrat',sans-serif; font-weight:700;
+      font-size:10px; letter-spacing:.16em; text-transform:uppercase;
+      color:var(--text-2); position:relative; padding-bottom:3px; transition:color .2s;
+    }
+    nav.desk a::after { content:''; position:absolute; bottom:0; left:0; width:0; height:1px; background:var(--red); transition:width .25s; }
+    nav.desk a:hover { color:var(--text); }
+    nav.desk a:hover::after { width:100%; }
+    .h-cta { justify-self:end; }
+    .h-cta .btn { padding:9px 20px; font-size:10px; letter-spacing:.16em; }
+
+    /* HAMBURGER */
+    .hamburger { display:none; position:fixed; top:22px; right:22px; z-index:1001; background:none; border:none; cursor:pointer; padding:6px; }
+    .hamburger span { display:block; width:22px; height:1.5px; background:var(--text); margin:5px 0; transition:transform .3s ease, opacity .3s ease; }
+    .hamburger.open span:nth-child(1) { transform:translateY(6.5px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity:0; transform:scaleX(0); }
+    .hamburger.open span:nth-child(3) { transform:translateY(-6.5px) rotate(-45deg); }
+
+    /* MOBILE PANEL */
+    #mnav {
+      position:fixed; top:0; right:-100%; width:80%; max-width:290px; height:100%;
+      background:var(--dark); z-index:1000; border-left:1px solid var(--rule);
+      display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.9rem;
+      transition:right .35s cubic-bezier(.2,.7,.2,1);
+    }
+    #mnav.open { right:0; }
+    .mnav-divider { width:40px; height:2px; background:var(--red); opacity:.45; margin:.5rem 0 .8rem; }
+    #mnav a { font-family:'Montserrat',sans-serif; font-weight:700; font-size:13px; letter-spacing:.16em; text-transform:uppercase; color:var(--text-2); padding:.55rem 0; transition:color .2s; }
+    #mnav a:hover { color:var(--red); }
+    #mnav-overlay { position:fixed; inset:0; background:rgba(0,0,0,.6); z-index:999; opacity:0; pointer-events:none; transition:opacity .3s; }
+    #mnav-overlay.open { opacity:1; pointer-events:all; }
+
+    /* ══════════ HERO ══════════ */
+    .hero {
+      position:relative; background:var(--bg);
+      overflow:hidden; height:100vh;
+    }
+    .hero::before {
+      content:''; position:absolute; inset:0; z-index:0; pointer-events:none;
+      background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.020'/%3E%3C/svg%3E");
+    }
+    /* Diagonales rojas del hero */
+    .hero-diag-1 {
+      position:absolute; top:-160px; right:-70px;
+      width:300px; height:150%;
+      background:var(--red); transform:rotate(-12deg);
+      opacity:.07; z-index:0; pointer-events:none;
+    }
+    .hero-diag-2 {
+      position:absolute; top:-160px; right:80px;
+      width:110px; height:150%;
+      background:var(--red); transform:rotate(-12deg);
+      opacity:.04; z-index:0; pointer-events:none;
+    }
+    .hero-vline {
+      position:absolute; top:0; left:50%; bottom:0; width:1px;
+      background:var(--rule); z-index:1; pointer-events:none;
+    }
+    .hero-corner {
+      position:absolute; width:44px; height:44px;
+      z-index:3; pointer-events:none; opacity:.32;
+    }
+    .hero-corner-tl { top:32px; left:32px; border-top:1.5px solid var(--red); border-left:1.5px solid var(--red); }
+    .hero-corner-br { bottom:32px; right:32px; border-bottom:1.5px solid var(--red); border-right:1.5px solid var(--red); }
+
+    .hero-inner {
+      display:grid; grid-template-columns:1fr 1fr;
+      height:100%; width:100%; position:relative; z-index:2;
+    }
+    /* LEFT: text logo + diamond deco */
+    .hero-left {
+      position:relative; overflow:hidden;
+      display:flex; flex-direction:column; align-items:center; justify-content:center;
+      padding:120px 4rem 80px;
+    }
+    /* Diamond decorativo en lugar de rings */
+    .hero-diamond {
+      position:absolute; left:50%; top:50%;
+      transform:translate(-50%,-50%) rotate(45deg);
+      width:280px; height:280px;
+      border:1px solid rgba(192,48,42,.10);
+      pointer-events:none;
+    }
+    .hero-diamond-2 {
+      position:absolute; left:50%; top:50%;
+      transform:translate(-50%,-50%) rotate(45deg);
+      width:400px; height:400px;
+      border:1px solid rgba(192,48,42,.055);
+      pointer-events:none;
+      animation:hDiamond 7s ease-in-out infinite;
+    }
+    @keyframes hDiamond { 0%,100%{opacity:.5} 50%{opacity:1} }
+    .hero-red-accent { width:60px; height:2px; background:var(--red); margin:1.4rem auto 0; }
+    .hero-tagline-sm {
+      font-family:'Montserrat',sans-serif; font-weight:700;
+      font-size:9px; letter-spacing:.22em; text-transform:uppercase;
+      color:rgba(192,48,42,.62); text-align:center; margin-top:.8rem;
+    }
+    /* RIGHT: content */
+    .hero-right {
+      display:flex; flex-direction:column; justify-content:center;
+      padding:120px 4rem 80px 4rem;
+    }
+    .hero-right h1 { margin-bottom:1.4rem; }
+    .hero-right p { color:var(--text-2); font-size:18px; margin-bottom:2.4rem; max-width:500px; }
+    .hero-ctas { display:flex; gap:1rem; flex-wrap:wrap; margin-bottom:2rem; }
+    .hero-tel { display:flex; align-items:center; gap:.55rem; font-family:'Montserrat',sans-serif; font-weight:700; font-size:13px; color:var(--text-2); }
+    .hero-tel i { color:var(--red); font-size:16px; }
+
+    /* ══════════ TICKER ══════════ */
+    .ticker-wrap { background:var(--dark); border-top:1px solid var(--rule); border-bottom:1px solid var(--rule); padding:.9rem 0; overflow:hidden; }
+    .ticker-track { display:flex; gap:2.8rem; white-space:nowrap; animation:ticker 22s linear infinite; }
+    .ticker-track span { font-family:'Montserrat',sans-serif; font-weight:700; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--red); }
+    .ticker-track .sep { color:rgba(192,48,42,.35); }
+    @keyframes ticker { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+    /* ══════════ CARDS ══════════ */
+    .card {
+      background:rgba(255,255,255,0.03);
+      border:1px solid rgba(192,48,42,0.15);
+      border-bottom:2px solid var(--red);
+      border-radius:3px; padding:2rem 1.6rem;
+      transition:background .3s, border-color .3s, transform .3s;
+      transition-delay:calc(var(--i,0) * 75ms);
+    }
+    .card:hover { background:rgba(255,255,255,0.055); border-color:rgba(192,48,42,.42); transform:translateY(-5px); }
+    .card-icon { font-size:28px; color:var(--red); display:block; margin-bottom:1.1rem; }
+    .card-hd h3 { font-size:15px; margin-bottom:.5rem; line-height:1.35; }
+    .card-body p { color:var(--text-2); font-size:14px; line-height:1.65; }
+    .card-toggle { display:none; }
+    .card-grid-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:1.3rem; }
+
+    /* ══════════ EQUIPO ══════════ */
+    .team-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:1.6rem; max-width:700px; margin:0 auto; }
+    .team-card { background:rgba(255,255,255,0.03); border:1px solid var(--rule); border-top:2px solid var(--red); border-radius:3px; padding:2.4rem 1.8rem; text-align:center; transition:background .3s, transform .3s; }
+    .team-card:hover { background:rgba(255,255,255,0.055); transform:translateY(-4px); }
+    .team-avatar { width:80px; height:80px; border-radius:50%; border:1px solid var(--rule); display:flex; align-items:center; justify-content:center; margin:0 auto 1.4rem; background:var(--surface); }
+    .team-avatar i { font-size:32px; color:var(--red); opacity:.65; }
+    .team-name { font-family:'Montserrat',sans-serif; font-weight:800; font-size:17px; margin-bottom:.3rem; }
+    .team-role { font-family:'Montserrat',sans-serif; font-weight:700; font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:var(--red); display:block; margin-bottom:1rem; }
+    .team-divider { width:30px; height:1px; background:var(--rule); margin:0 auto 1rem; }
+    .team-card p { color:var(--text-2); font-size:14px; line-height:1.65; }
+
+    /* ══════════ STATS BAND (nuevo — horizontal) ══════════ */
+    .stats-section { position:relative; overflow:hidden; }
+    .stats-bg {
+      position:absolute; inset:0; z-index:0;
+      background-image:url("https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=1080");
+      background-size:cover; background-position:center;
+      filter:grayscale(100%) brightness(.22);
+    }
+    .stats-overlay { position:absolute; inset:0; z-index:1; background:rgba(8,8,8,.75); }
+    .stats-section .container { position:relative; z-index:2; padding-top:100px; padding-bottom:100px; }
+    /* Tres números en fila */
+    .sband { display:flex; align-items:center; justify-content:center; gap:5rem; padding-bottom:3.5rem; border-bottom:1px solid var(--rule); margin-bottom:3.5rem; }
+    .sband-item { text-align:center; }
+    .sband-num { display:block; font-family:'Montserrat',sans-serif; font-weight:900; font-size:74px; color:var(--red); line-height:1; }
+    .sband-label { display:block; font-family:'Montserrat',sans-serif; font-weight:700; font-size:9px; letter-spacing:.22em; text-transform:uppercase; color:var(--text-2); margin-top:.6rem; }
+    .sband-sep { width:1px; height:72px; background:var(--rule); }
+    /* Texto "por qué" debajo */
+    .nosotros-lower { display:flex; align-items:center; justify-content:space-between; gap:4rem; }
+    .nosotros-lower h2 { margin-bottom:.9rem; }
+    .nosotros-lower > div:first-child p { color:var(--text-2); font-size:16px; max-width:480px; }
+    .nosotros-lower .reveal-right { flex-shrink:0; }
+
+    /* ══════════ PROCESO ══════════ */
+    .proc-steps { display:flex; align-items:flex-start; justify-content:center; }
+    .proc-step { flex:1; max-width:300px; text-align:center; padding:0 1.5rem; }
+    .proc-icon-wrap { width:68px; height:68px; border:1px solid var(--rule); border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 1.2rem; }
+    .proc-icon-wrap i { font-size:26px; color:var(--red); }
+    .proc-num { font-family:'Montserrat',sans-serif; font-weight:900; font-size:10px; letter-spacing:.20em; color:var(--red); display:block; margin-bottom:.4rem; }
+    .proc-step h3 { font-size:17px; margin-bottom:.5rem; }
+    .proc-step p { color:var(--text-2); font-size:15px; }
+    .proc-connector { width:60px; height:1px; background:var(--rule); flex-shrink:0; margin-top:2.4rem; }
+
+    /* ══════════ FAQ ══════════ */
+    .faq-wrap { max-width:640px; margin:2.5rem auto 0; }
+    .faq-item { border-bottom:1px solid var(--rule); }
+    .faq-q { display:flex; align-items:center; justify-content:space-between; padding:1.3rem 0; cursor:pointer; gap:1rem; }
+    .faq-q-text { flex:1; text-align:center; font-family:'Montserrat',sans-serif; font-weight:700; font-size:14px; }
+    .faq-icon { font-size:20px; color:var(--red); flex-shrink:0; transition:transform .3s; font-style:normal; }
+    .faq-item.open .faq-icon { transform:rotate(45deg); }
+    .faq-a { text-align:center; color:var(--text-2); font-size:15px; max-height:0; overflow:hidden; transition:max-height .4s ease, padding .3s; }
+    .faq-item.open .faq-a { max-height:240px; padding-bottom:1.3rem; }
+
+    /* ══════════ CONTACTO ══════════ */
+    .contact-inner { display:grid; grid-template-columns:55fr 45fr; gap:4.5rem; margin-top:3rem; align-items:stretch; }
+    .contact-inner form { display:flex; flex-direction:column; }
+    .contact-inner form button[type="submit"] { margin-top:auto; }
+    .form-field { width:100%; background:var(--surface); border:1px solid var(--rule); color:var(--text); border-radius:3px; padding:12px 16px; font-family:'Nunito',sans-serif; font-size:15px; margin-bottom:1rem; outline:none; transition:border-color .2s; }
+    .form-field:focus { border-color:var(--red); }
+    .form-field::placeholder { color:var(--text-2); }
+    textarea.form-field { resize:vertical; min-height:130px; }
+    .contact-data { display:flex; flex-direction:column; padding-top:.3rem; }
+    .contact-items-list { display:flex; flex-direction:column; gap:1.3rem; }
+    .contact-item { display:flex; align-items:flex-start; gap:.9rem; }
+    .contact-item i { color:var(--red); font-size:19px; flex-shrink:0; margin-top:2px; }
+    .contact-item span { color:var(--text-2); font-size:15px; line-height:1.55; }
+    .contact-item a { color:var(--text-2); transition:color .2s; }
+    .contact-item a:hover { color:var(--red); }
+    .contact-wa-btn { margin-top:auto; padding-top:1.6rem; }
+    .contact-wa-btn .btn { width:100%; justify-content:center; }
+    .map-wrap { margin-top:3.5rem; border:1px solid var(--rule); border-radius:3px; overflow:hidden; }
+    .map-wrap iframe { display:block; width:100%; height:320px; filter:invert(92%) hue-rotate(180deg) brightness(.88) saturate(.85); }
+
+    /* ══════════ FOOTER ══════════ */
+    footer { background:var(--dark); border-top:1px solid var(--rule); padding:64px 0 0; }
+    .footer-inner { display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:3rem; margin-bottom:3.5rem; }
+    .f-tagline { color:var(--text-2); font-size:13px; margin-bottom:1.4rem; line-height:1.6; }
+    .f-social { display:flex; gap:.7rem; }
+    .f-social a { width:34px; height:34px; border:1px solid var(--rule); border-radius:2px; display:flex; align-items:center; justify-content:center; color:var(--red); font-size:14px; transition:background .2s, border-color .2s; }
+    .f-social a:hover { background:var(--red-dim); border-color:var(--red); }
+    .f-col h4 { font-family:'Montserrat',sans-serif; font-weight:700; font-size:10px; letter-spacing:.20em; text-transform:uppercase; color:var(--red); margin-bottom:1.3rem; }
+    .f-col ul { list-style:none; }
+    .f-col ul li { margin-bottom:.55rem; }
+    .f-col ul a { color:var(--text-2); font-family:'Montserrat',sans-serif; font-weight:700; font-size:11px; letter-spacing:.10em; text-transform:uppercase; transition:color .2s; }
+    .f-col ul a:hover { color:var(--red); }
+    .f-data-item { display:flex; gap:.7rem; align-items:flex-start; margin-bottom:.85rem; }
+    .f-data-item i { color:var(--red); font-size:15px; flex-shrink:0; margin-top:2px; }
+    .f-data-item span { color:var(--text-2); font-size:13px; line-height:1.5; }
+    .footer-red-line { width:100%; height:1px; background:linear-gradient(90deg, transparent, var(--red), transparent); opacity:.32; margin-bottom:3rem; }
+    .footer-bottom { border-top:1px solid var(--rule); padding:1.5rem 0; text-align:center; }
+    .footer-bottom p { font-size:12px; color:var(--text-2); margin-bottom:.3rem; }
+    .footer-bottom a { color:var(--red); }
+
+    /* ══════════ FLOAT BUTTONS ══════════ */
+    .float-btns { position:fixed; bottom:24px; right:24px; z-index:998; display:flex; flex-direction:column; gap:.65rem; opacity:0; pointer-events:none; transition:opacity .4s; }
+    .float-btns.vis { opacity:1; pointer-events:all; }
+    .float-btn { width:54px; height:54px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:22px; color:#fff; border:none; cursor:pointer; text-decoration:none; transition:transform .2s; }
+    .float-btn:hover { transform:scale(1.09); }
+    .float-btn-top { background:var(--surface); border:1px solid var(--rule); color:var(--red); font-size:18px; }
+    .float-btn-wa { background:linear-gradient(145deg,#25D366,#1a9a4e); box-shadow:0 4px 18px rgba(37,211,102,.35); }
+
+    /* ══════════ RESPONSIVE 1024px ══════════ */
+    @media(max-width:1024px) {
+      h1 { font-size:48px; }
+      h2 { font-size:36px; }
+      .card-grid-3 { grid-template-columns:repeat(2,1fr); }
+      .footer-inner { grid-template-columns:1fr 1fr; }
+      .hero-right { padding:140px 3rem 100px; }
+      .hero-left  { padding:140px 3rem 100px; }
+      .tl-hero .tl-name { font-size:36px; }
+      .sband { gap:3rem; }
+      .sband-num { font-size:60px; }
+      .nosotros-lower { gap:2.5rem; }
+    }
+
+    /* ══════════ RESPONSIVE 768px ══════════ */
+    @media(max-width:768px) {
+      section { padding:72px 0; }
+      h1 { font-size:36px; }
+      h2 { font-size:27px; }
+
+      /* NAVBAR — logo siempre visible en mobile */
+      .h-inner { grid-template-columns:1fr; justify-items:center; }
+      .h-logo  { justify-self:center; }
+      .tl-nav  { font-size:14px; letter-spacing:.04em; }
+      nav.desk, .h-cta { display:none; }
+      .hamburger { display:block; }
+
+      /* HERO */
+      .hero { height:100vh; overflow:hidden; }
+      .hero-inner {
+        display:flex !important; flex-direction:column;
+        height:100%; padding-top:100px;
+        justify-content:center; gap:1.4rem;
+      }
+      .hero-vline { display:none; }
+      .hero-corner { display:none; }
+      .hero-left {
+        flex-shrink:0; overflow:visible;
+        padding:0 1.5rem;
+        display:flex; flex-direction:column; align-items:center;
+      }
+      .hero-diamond, .hero-diamond-2 { display:none; }
+      .tl-hero .tl-name { font-size:30px; }
+      .hero-right {
+        flex-shrink:0;
+        display:flex; flex-direction:column; align-items:center;
+        padding:0 1.5rem 1rem; text-align:center;
+      }
+      .hero-right h1 { font-size:34px; margin-bottom:.7rem; }
+      .hero-right > p { max-width:100%; font-size:16px !important; margin-bottom:1.4rem !important; }
+      .hero-ctas { justify-content:center; flex-direction:column; align-items:center; gap:.6rem; margin-bottom:1.2rem; }
+      .hero-tel { justify-content:center; }
+
+      /* CARDS */
+      .card-grid-3 { grid-template-columns:1fr; }
+      .card { padding:1.2rem 1.2rem; }
+      .card-icon { display:none; }
+      .card.expanded .card-icon { display:block; margin-bottom:.9rem; }
+      .card-toggle {
+        display:flex; align-items:center; justify-content:center;
+        width:26px; height:26px; border-radius:50%;
+        border:1px solid var(--rule); color:var(--red); background:none;
+        cursor:pointer; font-size:18px; flex-shrink:0;
+        line-height:1; transition:transform .3s; padding:0;
+      }
+      .card.expanded .card-toggle { transform:rotate(45deg); }
+      .card-hd { display:flex; align-items:center; justify-content:space-between; gap:.8rem; }
+      .card-hd h3 { flex:1; margin:0; font-size:14px; }
+      .card-body { max-height:0; overflow:hidden; transition:max-height .4s ease, margin .3s; }
+      .card.expanded .card-body { max-height:300px; margin-top:.9rem; }
+
+      /* EQUIPO */
+      .team-grid { grid-template-columns:1fr; max-width:380px; }
+
+      /* STATS BAND */
+      .sband { flex-direction:column; gap:2rem; align-items:center; }
+      .sband-sep { width:40px; height:1px; }
+      .sband-num { font-size:56px; }
+      .nosotros-lower { flex-direction:column; gap:1.8rem; text-align:center; }
+      .nosotros-lower > div:first-child p { max-width:100%; }
+      .nosotros-lower .btn { width:100%; max-width:300px; justify-content:center; }
+
+      /* PROCESO */
+      .proc-steps { flex-direction:column; align-items:center; }
+      .proc-connector { width:1px; height:36px; margin-top:0; }
+      .proc-step { max-width:100%; padding:1rem 0; }
+
+      /* CONTACTO */
+      .contact-inner { grid-template-columns:1fr; gap:2.5rem; }
+      .contact-items-list { gap:1.1rem; }
+      .contact-item { display:flex; flex-direction:column; align-items:center; text-align:center; gap:.5rem; }
+      .contact-item i { position:static; margin:0; }
+      .contact-item span { text-align:center; }
+      .contact-wa-btn { padding-top:1.2rem; }
+      .contact-wa-btn .btn { width:100%; max-width:100%; }
+
+      /* FOOTER */
+      .footer-inner { grid-template-columns:1fr; text-align:center; }
+      .f-social { justify-content:center; }
+      .f-data-item { justify-content:center; }
+      .tl-footer .tl-name { font-size:18px; }
+
+      /* BUTTONS */
+      .btn { width:100%; max-width:300px; justify-content:center; }
+    }
+
+    @media(max-width:768px) and (max-height:760px) {
+      h1 { font-size:24px; }
+      .hero-inner { padding-top:92px; gap:.9rem; }
+      .tl-hero .tl-name { font-size:22px; }
+      .hero-red-accent { margin-top:.6rem; }
+      .hero-right { padding:0 1.5rem .8rem; }
+      .hero-right h1 { font-size:24px; margin-bottom:.5rem; }
+      .hero-right > p { font-size:15px !important; margin-bottom:1rem !important; }
+      .hero-ctas { gap:.5rem; margin-bottom:.9rem; }
+      .hero-tel { font-size:12px; }
+      .btn { padding:11px 20px; font-size:10px; }
+    }
+
+    /* Ticker más rápido en mobile */
+    @media(max-width:768px) {
+      .ticker-track { animation-duration:12s; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- SPLASH -->
+<div id="splash">
+  <div class="splash-wrap">
+    <div class="tl-splash">
+      <span class="tl-studio">ESTUDIO JURÍDICO</span>
+      <span class="tl-name">¡&thinsp;SEPA SUS<br>DERECHOS <em>YA&thinsp;!</em></span>
+    </div>
+  </div>
+  <div class="splash-bar"></div>
+</div>
+
+<!-- NAVBAR -->
+<header id="header">
+  <div class="h-inner">
+    <div class="h-logo">
+      <a href="#inicio"><span class="tl-nav">SEPA SUS DERECHOS <em>YA</em></span></a>
+    </div>
+    <nav class="desk">
+      <a href="#inicio">Inicio</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#equipo">Equipo</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <div class="h-cta"><a href="#contacto" class="btn btn-red">CONSULTÁ AHORA</a></div>
+  </div>
+</header>
+<button class="hamburger" id="ham" aria-label="Menú"><span></span><span></span><span></span></button>
+<div id="mnav-overlay"></div>
+<nav id="mnav">
+  <div class="tl-mnav">
+    <span class="tl-studio">ESTUDIO JURÍDICO</span>
+    <span class="tl-name">¡&thinsp;SEPA SUS<br>DERECHOS <em>YA&thinsp;!</em></span>
+  </div>
+  <div class="mnav-divider"></div>
+  <a href="#servicios"  class="mnav-link">Servicios</a>
+  <a href="#equipo"     class="mnav-link">Equipo</a>
+  <a href="#nosotros"   class="mnav-link">Nosotros</a>
+  <a href="#contacto"   class="mnav-link">Contacto</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-diag-1" aria-hidden="true"></div>
+  <div class="hero-diag-2" aria-hidden="true"></div>
+  <span class="hero-vline" aria-hidden="true"></span>
+  <span class="hero-corner hero-corner-tl" aria-hidden="true"></span>
+  <span class="hero-corner hero-corner-br" aria-hidden="true"></span>
+  <div class="hero-inner">
+    <!-- IZQUIERDA: text logo + decoración diamante -->
+    <div class="hero-left">
+      <div class="hero-diamond"  aria-hidden="true"></div>
+      <div class="hero-diamond-2" aria-hidden="true"></div>
+      <div class="tl-hero" style="position:relative;z-index:1;">
+        <span class="tl-studio">ESTUDIO JURÍDICO</span>
+        <span class="tl-name">¡&thinsp;SEPA SUS<br>DERECHOS<br><em>YA&thinsp;!</em></span>
+      </div>
+      <div class="hero-red-accent" style="position:relative;z-index:1;"></div>
+      <span class="hero-tagline-sm" style="position:relative;z-index:1;">LANÚS · BUENOS AIRES</span>
+    </div>
+    <!-- DERECHA: contenido -->
+    <div class="hero-right">
+      <h1>Tu defensa legal,<br><span class="red">en manos expertas.</span></h1>
+      <p>Más de una década acompañando trabajadores y familias. Accidentes, A.R.T., laboral, penal, jubilaciones y más. En Lanús y todo el Gran Buenos Aires.</p>
+      <div class="hero-ctas">
+        <a href="#contacto" class="btn btn-red">CONSULTÁ TU CASO</a>
+        <a href="#servicios" class="btn btn-outline">VER SERVICIOS</a>
+      </div>
+      <div class="hero-tel">
+        <i class="ti ti-phone"></i>
+        <span>011 2484-4376</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-track">
+    <span>Familia</span><span class="sep"> ◆ </span>
+    <span>Laboral</span><span class="sep"> ◆ </span>
+    <span>Penal</span><span class="sep"> ◆ </span>
+    <span>Comercial</span><span class="sep"> ◆ </span>
+    <span>Accidentes / A.R.T.</span><span class="sep"> ◆ </span>
+    <span>Jubilaciones</span><span class="sep"> ◆ </span>
+    <span>Pensiones</span><span class="sep"> ◆ </span>
+    <span>Sucesiones</span><span class="sep"> ◆ </span>
+    <span>Divorcios</span><span class="sep"> ◆ </span>
+    <span>Alimentos</span><span class="sep"> ◆ </span>
+    <span>Familia</span><span class="sep"> ◆ </span>
+    <span>Laboral</span><span class="sep"> ◆ </span>
+    <span>Penal</span><span class="sep"> ◆ </span>
+    <span>Comercial</span><span class="sep"> ◆ </span>
+    <span>Accidentes / A.R.T.</span><span class="sep"> ◆ </span>
+    <span>Jubilaciones</span><span class="sep"> ◆ </span>
+    <span>Pensiones</span><span class="sep"> ◆ </span>
+    <span>Sucesiones</span><span class="sep"> ◆ </span>
+    <span>Divorcios</span><span class="sep"> ◆ </span>
+    <span>Alimentos</span><span class="sep"> ◆ </span>
+  </div>
+</div>
+
+<!-- SERVICIOS -->
+<section class="dark-sec" id="servicios">
+  <div class="red-deco rd-diag-left" aria-hidden="true"></div>
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow">ÁREAS DE PRÁCTICA</span>
+      <h2>Defendemos tus derechos en cada área</h2>
+      <p>Experiencia real en las situaciones más frecuentes que enfrentan las familias y trabajadores argentinos.</p>
+    </div>
+    <div class="card-grid-3">
+      <div class="card reveal" style="--i:0">
+        <div class="card-hd"><h3>Derecho de Familia</h3><button class="card-toggle" aria-label="Ver más">+</button></div>
+        <div class="card-body"><i class="ti ti-users card-icon"></i><p>Divorcios, cuotas alimentarias, régimen de visitas, tenencia y todo lo que involucra la protección de tu familia.</p></div>
+      </div>
+      <div class="card reveal" style="--i:1">
+        <div class="card-hd"><h3>Derecho Laboral</h3><button class="card-toggle" aria-label="Ver más">+</button></div>
+        <div class="card-body"><i class="ti ti-briefcase card-icon"></i><p>Despidos injustificados, diferencias salariales, horas extras, indemnizaciones y acuerdos colectivos.</p></div>
+      </div>
+      <div class="card reveal" style="--i:2">
+        <div class="card-hd"><h3>Derecho Penal</h3><button class="card-toggle" aria-label="Ver más">+</button></div>
+        <div class="card-body"><i class="ti ti-shield card-icon"></i><p>Defensa integral con estrategia personalizada. Resguardo de derechos y garantías constitucionales.</p></div>
+      </div>
+      <div class="card reveal" style="--i:3">
+        <div class="card-hd"><h3>Accidentes y A.R.T.</h3><button class="card-toggle" aria-label="Ver más">+</button></div>
+        <div class="card-body"><i class="ti ti-car-crash card-icon"></i><p>Accidentes de tránsito, accidentes laborales, reclamos ante A.R.T. y cobro de incapacidades.</p></div>
+      </div>
+      <div class="card reveal" style="--i:4">
+        <div class="card-hd"><h3>Jubilaciones y Pensiones</h3><button class="card-toggle" aria-label="Ver más">+</button></div>
+        <div class="card-body"><i class="ti ti-building-bank card-icon"></i><p>Tramitación de jubilaciones, pensiones por fallecimiento, invalidez y reajustes ante ANSES.</p></div>
+      </div>
+      <div class="card reveal" style="--i:5">
+        <div class="card-hd"><h3>Derecho Comercial</h3><button class="card-toggle" aria-label="Ver más">+</button></div>
+        <div class="card-body"><i class="ti ti-building-store card-icon"></i><p>Contratos, cobro de cheques rechazados, pagarés, facturas impagas y conflictos entre partes.</p></div>
+      </div>
+      <div class="card reveal" style="--i:6">
+        <div class="card-hd"><h3>Sucesiones y Herencias</h3><button class="card-toggle" aria-label="Ver más">+</button></div>
+        <div class="card-body"><i class="ti ti-file-certificate card-icon"></i><p>Apertura de sucesión, declaratoria de herederos y habilitación del proceso sucesorio.</p></div>
+      </div>
+      <div class="card reveal" style="--i:7">
+        <div class="card-hd"><h3>Divorcios</h3><button class="card-toggle" aria-label="Ver más">+</button></div>
+        <div class="card-body"><i class="ti ti-heart-off card-icon"></i><p>Divorcio vincular por voluntad unilateral o conjunta. Convenio regulador y distribución de bienes.</p></div>
+      </div>
+      <div class="card reveal" style="--i:8">
+        <div class="card-hd"><h3>Cuotas Alimentarias</h3><button class="card-toggle" aria-label="Ver más">+</button></div>
+        <div class="card-body"><i class="ti ti-heart-handshake card-icon"></i><p>Fijación, modificación y ejecución de alimentos. Protección del bienestar de niños, niñas y adolescentes.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EQUIPO -->
+<section class="grain" id="equipo">
+  <div class="red-deco rd-glow-tr" aria-hidden="true"></div>
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow">NUESTRO EQUIPO</span>
+      <h2>Profesionales comprometidos con cada caso</h2>
+      <p>Abogados con presencia real en la zona sur del Gran Buenos Aires, cerca de las personas que más lo necesitan.</p>
+    </div>
+    <div class="team-grid">
+      <div class="team-card reveal-left">
+        <div class="team-avatar"><i class="ti ti-user"></i></div>
+        <p class="team-name">Dr. Reyes, N.J.</p>
+        <span class="team-role">Abogado — Director</span>
+        <div class="team-divider"></div>
+        <p>Especialista en derecho laboral, accidentes y A.R.T. Más de una década representando trabajadores y familias del sur del Gran Buenos Aires.</p>
+      </div>
+      <div class="team-card reveal-right">
+        <div class="team-avatar"><i class="ti ti-user"></i></div>
+        <p class="team-name">Dra. Tojka, A.S.</p>
+        <span class="team-role">Abogada</span>
+        <div class="team-divider"></div>
+        <p>Especialista en derecho de familia, divorcios, sucesiones, jubilaciones y pensiones. Acompañamiento cercano y personalizado en cada etapa.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAND / POR QUÉ ELEGIRNOS -->
+<section class="stats-section" id="nosotros">
+  <div class="stats-bg"></div>
+  <div class="stats-overlay"></div>
+  <div class="container">
+    <div class="sband reveal">
+      <div class="sband-item">
+        <span class="sband-num" data-target="10" data-suffix="+">0+</span>
+        <span class="sband-label">AÑOS DE TRAYECTORIA</span>
+      </div>
+      <div class="sband-sep"></div>
+      <div class="sband-item">
+        <span class="sband-num" data-target="9">0</span>
+        <span class="sband-label">ÁREAS DE PRÁCTICA</span>
+      </div>
+      <div class="sband-sep"></div>
+      <div class="sband-item">
+        <span class="sband-num" data-target="2">0</span>
+        <span class="sband-label">ABOGADOS ESPECIALIZADOS</span>
+      </div>
+    </div>
+    <div class="nosotros-lower">
+      <div class="reveal-left">
+        <span class="eyebrow">POR QUÉ ELEGIRNOS</span>
+        <h2>Cerca de vos,<br>cuando más lo necesitás</h2>
+        <p>Somos un estudio jurídico de cercanía. Atendemos a personas reales con problemas reales: despidos, accidentes, pensiones, divorcios. Sin rodeos y con compromiso.</p>
+      </div>
+      <div class="reveal-right">
+        <a href="#contacto" class="btn btn-outline">CONTACTARNOS</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESO -->
+<section class="grain">
+  <div class="red-deco rd-glow-bl" aria-hidden="true"></div>
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow">CÓMO TRABAJAMOS</span>
+      <h2>Tu caso, tres pasos</h2>
+      <p>Sin vueltas. Contactanos, contanos tu situación y te orientamos.</p>
+    </div>
+    <div class="proc-steps">
+      <div class="proc-step reveal">
+        <div class="proc-icon-wrap"><i class="ti ti-message-circle"></i></div>
+        <span class="proc-num">01</span>
+        <h3>Contanos tu caso</h3>
+        <p>Escribinos por WhatsApp o llamanos. Describí brevemente qué te está pasando.</p>
+      </div>
+      <div class="proc-connector"></div>
+      <div class="proc-step reveal">
+        <div class="proc-icon-wrap"><i class="ti ti-calendar"></i></div>
+        <span class="proc-num">02</span>
+        <h3>Coordinamos la consulta</h3>
+        <p>Agendamos un turno en Condarco 1654, Lanús, o te orientamos directamente por teléfono.</p>
+      </div>
+      <div class="proc-connector"></div>
+      <div class="proc-step reveal">
+        <div class="proc-icon-wrap"><i class="ti ti-scale"></i></div>
+        <span class="proc-num">03</span>
+        <h3>Evaluamos y actuamos</h3>
+        <p>Analizamos tu situación, te explicamos tus derechos y definimos juntos el mejor camino.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="dark-sec">
+  <div class="red-deco rd-stripe-top" aria-hidden="true"></div>
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow">PREGUNTAS FRECUENTES</span>
+      <h2>Lo que más nos consultan</h2>
+    </div>
+    <div class="faq-wrap">
+      <div class="faq-item">
+        <div class="faq-q"><span class="faq-q-text">¿Qué tipo de casos atienden?</span><i class="faq-icon">+</i></div>
+        <div class="faq-a">Trabajamos en derecho laboral, penal, familia, sucesiones, divorcios, accidentes y A.R.T., jubilaciones y pensiones, cuotas alimentarias, y derecho comercial.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span class="faq-q-text">¿Atienden casos de A.R.T. y accidentes laborales?</span><i class="faq-icon">+</i></div>
+        <div class="faq-a">Sí, es una de nuestras especialidades. Representamos a trabajadores accidentados en sus reclamos ante la A.R.T. y empleadores, incluyendo cobro de incapacidades.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span class="faq-q-text">¿Tramitan jubilaciones y pensiones ante ANSES?</span><i class="faq-icon">+</i></div>
+        <div class="faq-a">Sí. Gestionamos jubilaciones, pensiones por fallecimiento, pensiones por invalidez y reajustes ante ANSES, acompañando todo el proceso.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span class="faq-q-text">¿Cómo agendo una consulta?</span><i class="faq-icon">+</i></div>
+        <div class="faq-a">Podés escribirnos por WhatsApp al 011 2484-4376, llamarnos directamente, o enviarnos un email a sepasusderechosya@gmail.com. Coordinamos día y horario a tu disponibilidad.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span class="faq-q-text">¿Dónde está la oficina?</span><i class="faq-icon">+</i></div>
+        <div class="faq-a">Estamos en Condarco 1654, Lanús (1824), Buenos Aires. También podemos orientarte por teléfono o WhatsApp según el tipo de consulta.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span class="faq-q-text">¿Cuánto cobran por la primera consulta?</span><i class="faq-icon">+</i></div>
+        <div class="faq-a">Los honorarios profesionales se fijan conforme a las normas del Colegio de Abogados de la provincia de Buenos Aires, según las características de cada caso.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="grain" id="contacto">
+  <div class="red-deco rd-diag-right" aria-hidden="true"></div>
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow">CONTACTO</span>
+      <h2>Sepa sus derechos.<br>Contactanos hoy.</h2>
+    </div>
+    <div class="contact-inner">
+      <form action="#" class="reveal-left">
+        <input type="text"  class="form-field" placeholder="Nombre completo" required>
+        <input type="email" class="form-field" placeholder="Email">
+        <input type="tel"   class="form-field" placeholder="Teléfono">
+        <textarea class="form-field" placeholder="Describí brevemente tu caso" rows="5"></textarea>
+        <button type="submit" class="btn btn-red" style="max-width:100%;width:100%;">ENVIAR CONSULTA</button>
+      </form>
+      <div class="contact-data reveal-right">
+        <div class="contact-items-list">
+          <div class="contact-item">
+            <i class="ti ti-map-pin"></i>
+            <span>Condarco 1654<br>Lanús, Buenos Aires (1824)</span>
+          </div>
+          <div class="contact-item">
+            <i class="ti ti-phone"></i>
+            <span>
+              <a href="tel:+541124844376">011 2484-4376</a><br>
+              <a href="tel:+541158746033">011 5874-6033</a>
+            </span>
+          </div>
+          <div class="contact-item">
+            <i class="ti ti-brand-whatsapp"></i>
+            <span><a href="https://wa.me/541124844376" target="_blank">011 2484-4376</a></span>
+          </div>
+          <div class="contact-item">
+            <i class="ti ti-mail"></i>
+            <span><a href="mailto:sepasusderechosya@gmail.com">sepasusderechosya@gmail.com</a></span>
+          </div>
+          <div class="contact-item">
+            <i class="ti ti-brand-instagram"></i>
+            <span><a href="https://instagram.com/sepasusderechosya" target="_blank">@sepasusderechosya</a></span>
+          </div>
+          <div class="contact-item">
+            <i class="ti ti-brand-youtube"></i>
+            <span><a href="https://youtu.be/HPg_HCopefU" target="_blank">Canal de YouTube</a></span>
+          </div>
+        </div>
+        <div class="contact-wa-btn">
+          <a href="https://wa.me/541124844376" target="_blank" class="btn btn-red">
+            ESCRIBIRNOS POR WHATSAPP
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="map-wrap reveal">
+      <iframe
+        src="https://maps.google.com/maps?q=Condarco+1654+Lanús+Buenos+Aires+Argentina&output=embed"
+        width="100%" height="320" style="border:0;" allowfullscreen loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-red-line"></div>
+    <div class="footer-inner">
+      <div>
+        <div class="tl-footer">
+          <span class="tl-studio">ESTUDIO JURÍDICO</span>
+          <span class="tl-name">¡&thinsp;SEPA SUS<br>DERECHOS <em>YA&thinsp;!</em></span>
+        </div>
+        <p class="f-tagline">Condarco 1654 · Lanús, Buenos Aires</p>
+        <div class="f-social">
+          <a href="https://instagram.com/sepasusderechosya" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="https://youtu.be/HPg_HCopefU" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="https://wa.me/541124844376" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="f-col">
+        <h4>Servicios</h4>
+        <ul>
+          <li><a href="#servicios">Laboral</a></li>
+          <li><a href="#servicios">Accidentes / A.R.T.</a></li>
+          <li><a href="#servicios">Familia y Divorcios</a></li>
+          <li><a href="#servicios">Jubilaciones</a></li>
+          <li><a href="#servicios">Penal</a></li>
+          <li><a href="#servicios">Sucesiones</a></li>
+        </ul>
+      </div>
+      <div class="f-col">
+        <h4>Contacto</h4>
+        <div class="f-data-item"><i class="ti ti-map-pin"></i><span>Condarco 1654, Lanús (1824)</span></div>
+        <div class="f-data-item"><i class="ti ti-phone"></i><span>011 2484-4376</span></div>
+        <div class="f-data-item"><i class="ti ti-brand-whatsapp"></i><span>011 2484-4376</span></div>
+        <div class="f-data-item"><i class="ti ti-mail"></i><span>sepasusderechosya@gmail.com</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container">
+      <p>© 2026 Estudio Jurídico Sepa Sus Derechos Ya. Todos los derechos reservados.</p>
+      <p>Desarrollado por <a href="#">sageeDev</a></p>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOAT BUTTONS -->
+<div class="float-btns" id="float-btns">
+  <button class="float-btn float-btn-top" id="btn-top" aria-label="Volver arriba">
+    <i class="ti ti-arrow-up"></i>
+  </button>
+  <a href="https://wa.me/541124844376" class="float-btn float-btn-wa" target="_blank" aria-label="WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+</div>
+
+<script>
+  // SPLASH
+  const splash = document.getElementById('splash');
+  setTimeout(() => {
+    splash.classList.add('fade');
+    setTimeout(() => { splash.style.display = 'none'; }, 700);
+  }, 1900);
+
+  // NAVBAR + FLOAT BUTTONS on scroll
+  const header    = document.getElementById('header');
+  const floatBtns = document.getElementById('float-btns');
+  const hero      = document.querySelector('.hero');
+  function onScroll() {
+    const y = window.scrollY;
+    header.classList.toggle('sc', y > 70);
+    floatBtns.classList.toggle('vis', y > hero.offsetHeight * 0.5);
+  }
+  window.addEventListener('scroll', onScroll);
+
+  // BACK TO TOP
+  document.getElementById('btn-top').addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // HAMBURGER
+  const ham     = document.getElementById('ham');
+  const mnav    = document.getElementById('mnav');
+  const overlay = document.getElementById('mnav-overlay');
+  const openMenu  = () => { mnav.classList.add('open'); overlay.classList.add('open'); ham.classList.add('open'); document.body.style.overflow = 'hidden'; };
+  const closeMenu = () => { mnav.classList.remove('open'); overlay.classList.remove('open'); ham.classList.remove('open'); document.body.style.overflow = ''; };
+  ham.addEventListener('click', () => mnav.classList.contains('open') ? closeMenu() : openMenu());
+  overlay.addEventListener('click', closeMenu);
+  document.querySelectorAll('.mnav-link').forEach(a => a.addEventListener('click', closeMenu));
+
+  // REVEAL
+  const revealObs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); revealObs.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el => revealObs.observe(el));
+
+  // COUNTUP
+  function countUp(el) {
+    const target = +el.dataset.target, suffix = el.dataset.suffix || '';
+    const step = target / (1800 / 16); let current = 0;
+    const t = setInterval(() => {
+      current += step;
+      if (current >= target) { current = target; clearInterval(t); }
+      el.textContent = Math.floor(current) + suffix;
+    }, 16);
+  }
+  const statObs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { countUp(e.target); statObs.unobserve(e.target); } });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('.sband-num').forEach(el => statObs.observe(el));
+
+  // FAQ
+  document.querySelectorAll('.faq-q').forEach(q => {
+    q.addEventListener('click', () => {
+      const item = q.parentElement, isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+
+  // CARD TOGGLE (mobile collapsible)
+  document.querySelectorAll('.card-toggle').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      btn.closest('.card').classList.toggle('expanded');
+    });
+  });
+</script>
+</body>
+</html>
